@@ -1,0 +1,4 @@
+test,statistic,p_value
+variance ratio (men/women),1.2925099346168465,2.887317002175987e-146
+"Brown-Forsythe (Levene, median-centred)",1106.422033072077,5.197850764129414e-242
+mean difference men - women (Welch t),114.9732202198436,0.0

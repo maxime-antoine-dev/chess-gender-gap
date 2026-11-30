@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "chess-gender-gap: reproducible computations on the gender gap in FIDE ratings"
+type: software
+authors:
+  - family-names: Antoine
+    given-names: Maxime
+version: 0.1.0
+date-released: 2026-12-01
+license: MIT
+keywords:
+  - chess
+  - gender gap
+  - Elo ratings
+  - participation
+  - FIDE
+  - permutation test
+repository-code: "https://github.com/maxime-antoine-dev/chess-gender-gap"
+preferred-citation:
+  type: article
+  title: "Can the Gender Gap in Chess Be Explained by Numbers? A Statistical and Social Analysis of FIDE Ratings"
+  authors:
+    - family-names: Antoine
+      given-names: Maxime
+  year: 2026
+  status: preprint

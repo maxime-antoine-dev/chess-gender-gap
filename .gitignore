@@ -1,0 +1,14 @@
+# Raw FIDE lists and parsed per-player data: personal data, never committed.
+data/raw/
+data/processed/
+*.zip.part
+
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

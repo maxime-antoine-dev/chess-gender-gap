@@ -1,0 +1,21 @@
+sex,rank,name,fed,title,rating,born
+M,1,"Carlsen, Magnus",NOR,GM,2823,1990
+M,2,"Nakamura, Hikaru",USA,GM,2792,1987
+M,3,"Caruana, Fabiano",USA,GM,2783,1992
+M,4,"Sindarov, Javokhir",UZB,GM,2782,2005
+M,5,"Abdusattorov, Nodirbek",UZB,GM,2772,2004
+M,6,"So, Wesley",USA,GM,2771,1993
+M,7,Praggnanandhaa R,IND,GM,2763,2005
+M,8,"Keymer, Vincent",GER,GM,2761,2004
+M,9,"Wei, Yi",CHN,GM,2761,1999
+M,10,"Firouzja, Alireza",FRA,GM,2757,2003
+F,1,"Hou, Yifan",CHN,GM,2596,1994
+F,2,"Zhu, Jiner",CHN,GM,2559,2002
+F,3,"Ju, Wenjun",CHN,GM,2553,1991
+F,4,"Lei, Tingjie",CHN,GM,2552,1997
+F,5,"Goryachkina, Aleksandra",FID,GM,2540,1998
+F,6,"Tan, Zhongyi",CHN,GM,2536,1991
+F,7,"Assaubayeva, Bibisara",KAZ,GM,2532,2004
+F,8,"Muzychuk, Anna",UKR,GM,2524,1990
+F,9,"Koneru, Humpy",IND,GM,2520,1987
+F,10,"Shuvalova, Polina",FID,IM,2514,2001
