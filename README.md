@@ -15,12 +15,13 @@ scratch with one command.
 
 | Path | What it holds |
 | --- | --- |
-| [`analysis/`](analysis) | The pipeline, as numbered scripts run in order (`01_fetch_data.py` to `08_fact_checks.py`) |
+| [`analysis/`](analysis) | The pipeline, as numbered scripts run in order (`01_fetch_data.py` to `15_within_woman.py`) |
 | [`src/chessgap/`](src/chessgap) | The library: FIDE list download and parsing, the participation model, the player panel, Elo helpers |
 | [`tests/`](tests) | Unit tests: parsers on all three FIDE file layouts, estimators checked against published values |
 | [`results/tables/`](results/tables) | Every table in the article, as CSV (aggregates only) |
 | [`results/figures/`](results/figures) | Every figure, as PNG and PDF |
 | [`data/manifest.csv`](data/manifest.csv) | The 37 FIDE files analyzed, with URL, size, retrieval time and SHA-256 checksum |
+| [`data/games_manifest.csv`](data/games_manifest.csv) | The game files (Stafford's OSF sample, Lichess broadcasts), with URL, size, retrieval time and SHA-256 checksum |
 | [`docs/data-sources.md`](docs/data-sources.md) | Where each piece of data comes from, its terms and its known defects |
 | [`docs/methods.md`](docs/methods.md) | Every computation, its definition and its caveats |
 | [`docs/literature.md`](docs/literature.md) | The scientific articles each computation replicates, extends or tests |
@@ -50,6 +51,13 @@ uv run python analysis/05_decomposition.py    # stratified model: age, activity,
 uv run python analysis/06_federations.py      # country-level test of the participation hypothesis
 uv run python analysis/07_pipeline.py         # games played, entry, dropout
 uv run python analysis/08_fact_checks.py      # facts quoted in the article's text, recomputed
+```
+
+Game-level tests (women's results against their ratings), about 2 GB of downloads:
+
+```bash
+make games       # 09 fetch, 10 build, 11 tests, 13 regression to the mean, 14 matched games and time trouble, 15 same woman
+make stockfish   # 12: our own Stockfish 19 evaluation of 30,000 games (about 2.5 hours, resumable)
 ```
 
 The fetch step stops if a file on the FIDE server no longer matches the checksum in
@@ -88,7 +96,9 @@ monthly list from December 2025 to November 2026). See
 **The raw lists are not redistributed here.** They contain names and birth years of private
 individuals, many of them minors, and FIDE's terms for redistribution are not stated. The
 fetch script downloads them from FIDE, and the manifest pins their exact content. The
-repository publishes aggregates only. The one exception is the top-10 table
+repository publishes aggregates only. Game-level data (Stafford's 5% FIDE sample on OSF, 2008-2015, and Lichess
+broadcast games, 2023-2026) are not redistributed either: the fetch script downloads them and
+`data/games_manifest.csv` pins their content. The one exception is the top-10 table
 (`t01b_top10_by_sex.csv`), which names professional players whose ratings FIDE publishes
 on its website.
 
@@ -96,11 +106,11 @@ on its website.
 
 Deliberate gaps, each a decision rather than an oversight:
 
-- **No game-level analysis yet.** Blueprint stats 8 to 11 (share of women's games against
-  women, score against expectation by opponent sex, rating change after leaving the women's
-  circuit, engine-measured errors) need games with player IDs, from FIDE tournament reports
-  or TWIC. This is the test that would decide between rating-pool deflation and the
-  "micro gap". It is the next piece of work, not a line to add to the current scripts.
+- **Game-level analysis is a first pass** (steps 09 to 15, tables `t20` to `t35`). Women's
+  score against men of equal rating and age, the same woman against both sexes, regression to
+  the mean, time trouble and engine-measured move quality are done. Rating change after
+  leaving the women's circuit (Test 2) is not possible: it needs each woman's complete event
+  history, which neither source provides. The pool test (women-only events) is unresolved.
 - **No data before 2001.** FIDE's server starts in 2001. OlimpBase has older lists in a
   format that needs its own parser.
 - **Dropout uses a proxy for results.** The panel sees rating changes, not individual

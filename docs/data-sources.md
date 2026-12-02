@@ -85,4 +85,24 @@ since).
 | OlimpBase historical FIDE lists (<https://olimpbase.org/Elo/summary.html>) | Pre-2001 lists in another format; a deliberate follow-up |
 | US Chess database (Chabris & Glickman 2006; Li et al. 2025) | Not public; access on request from the authors |
 | Lichess open database (<https://database.lichess.org>) | Records no gender, so it cannot measure a gender gap |
-| FIDE tournament reports, TWIC, ChessBase Mega Database | Game-level data: needed for the planned micro-gap analysis, not yet collected |
+| FIDE tournament reports, TWIC, ChessBase Mega Database | Game-level data from 2016 on; not collected yet (see section 4) |
+| Hugging Face copy of the Lichess broadcasts (`coryvegan/tournament-chess-games`) | A conversion of the same Lichess files that stops in November 2025; we use the originals |
+
+## 4. Game-level data (not committed: personal data)
+
+Downloaded by `analysis/09_fetch_games.py`; sizes and SHA-256 in `data/games_manifest.csv`.
+
+| Source | Content | Licence |
+| --- | --- | --- |
+| Stafford (2018), OSF project <https://osf.io/aeksv>, folder `data/` | `games_fivepc.csv`: all 553,441 standard games of a 5% random sample of the 167,593 players in his analysis (Jan 2008 to Aug 2015), with both players' sex, birth year and rating. `players_fivepc.csv`: the 8,379 sampled players with FIDE IDs. `Fdiffs.csv`: residual against women and against men for every woman in the full data | No licence stated on the project; cited as Stafford (2018) |
+| Lichess broadcast database <https://database.lichess.org/#broadcasts> | Monthly PGN files of every relayed over-the-board game since January 2020: 1,299,343 games to November 2026. Both FIDE IDs appear from 2023. Most games carry a server engine evaluation and the clock after each move | CC BY-SA 4.0 |
+
+The full "Sonas 92" file behind Stafford (2018), 9.7 million games, is not public "for
+commercial reasons" (Stafford 2018, p. 3). The 5% file is a sample of players, not of games:
+every game of a sampled player is included.
+
+Checks (`results/tables/t20_stafford_sex_check.csv`): 8,372 of the 8,379 sampled FIDE IDs are
+in our lists. Sex agrees for 8,335; 13 disagree (10 women listed as men in Stafford's file,
+the legacy-list problem described above) and the rest have no sex in his file. Birth year
+agrees for 8,100 of 8,124.
+
