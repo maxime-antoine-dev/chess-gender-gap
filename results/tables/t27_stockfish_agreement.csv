@@ -1,0 +1,10 @@
+measure,value
+positions compared,1842034.0
+"eval correlation, all positions",0.9738200399386019
+"eval correlation, both within 3 pawns",0.9594507094594154
+"median absolute eval difference (cp), both within 3 pawns",12.0
+player-games compared,59219.0
+accuracy correlation per player-game,0.9048941959878333
+"mean accuracy, Lichess evals",90.5898136333352
+"mean accuracy, our evals",90.42838410646097
+nodes per position (ours),20000.0

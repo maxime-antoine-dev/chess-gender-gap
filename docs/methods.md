@@ -149,11 +149,72 @@ published approximation: a share explained of 83% instead of 96%. The approximat
 weakest for deep ranks in the smaller group (for the 100th-best of 7,013 it gives 1.769 s.d.
 against 2.192 exact, confirmed by simulation in `tests/test_participation.py`).
 
-## 7. What is not computed (yet)
+## 7. Game-level tests (`09_fetch_games.py` to `15_within_woman.py`)
 
-Game-level statistics (blueprint stats 8 to 11): the share of women's games played against
-women, the score against Elo expectation by opponent sex with controls, the rating change of
-women who move from women-only to open events, and engine-measured error rates. They need
-games with FIDE IDs (FIDE tournament reports, TWIC). They are the only direct test between
-rating-pool deflation (women underrated, so they score *above* expectation against men) and
-the micro gap (women score *below* expectation against men).
+Status: first pass, 2026-12-01. Not yet used in the article.
+
+**Data.** Stafford's 5% player sample of FIDE standard games, January 2008 to August 2015
+(every game of 8,379 randomly drawn players, with both players' sex, birth year and rating,
+and the sampled players' FIDE IDs), plus his per-woman summary for all women. Lichess
+broadcast games with both FIDE IDs (2023 to 2026), joined to our lists for sex, birth year
+and federation. Provenance in [`data-sources.md`](data-sources.md), section 4.
+
+**Residual.** r = s - E, with s the result (1, 0.5, 0) and E the FIDE expected score for the
+rating difference capped at 400 points. One row per player-game, from the player's side.
+OLS of r on pairing dummies (woman v man, man v woman, woman v woman; man v man is the
+baseline) plus a White dummy and dummy-coded controls: year, own rating (100-point bands),
+rating difference (bands), and both players' ages (bands U12, 12-15, 16-19, 20-29, 30-49,
+50-64, 65+; single years as a check). Within-player models demean by player; with player
+fixed effects only the "against the other sex" terms are identified. Standard errors are
+clustered by player.
+
+**Women-only events.** Lichess: a broadcast in which every identified player is a woman (at
+least 6 players). Stafford: an event in which every observed game of the sampled players is
+woman v woman (at least 5 games). The pool test regresses a woman's residual against men in
+open events on her share of games in women-only events (women with at least 10 games).
+
+**Move quality.** Lichess games with an engine evaluation on at least 90% of moves and at
+least 10 scored moves per side. Definitions (win probability, accuracy, scored moves) are in
+`src/chessgap/pgn.py`. The Elo equivalent divides a coefficient by the slope of accuracy on
+rating in men-v-men games rated 1800-2700.
+
+**Not possible with these sources.** Test 2 (switchers from women-only to open events) needs
+each woman's complete event history. Stafford's public file has it for only 5% of players,
+and broadcasts cover only relayed events.
+
+**Regression to the group mean (`13_regression_to_mean.py`).** Equal ratings need not mean
+equal expected strength: a rating is a noisy measure, and the best estimate of a player's
+strength is pulled toward the mean of her group (Kelley 1947). Estimator: for a player
+active in the January list of year t, M = (R[t-h] + R[t+h]) / 2 - R[t]. A linear trend
+cancels; noise in R[t] does not. The women-minus-men difference in M within cells of rating
+band x age band x year is the differential shift (h = 2, t = 2010-2018 main; h = 1 and 3,
+and the Stafford and Lichess eras, as checks; windows end before the March 2024 reform).
+Rating errors persist, so M understates the shift; the Test 1 adjustment is therefore also
+run with three times the estimate. Women's ratings are lowered by the shift for their age
+band before E is recomputed.
+
+**Matched games and time trouble (`14_matched_and_time.py`).** Matched: both players within
+50 Elo points and 3 years; same-sex games reweighted to the mixed games' cells (average
+rating band x average age band). Time trouble: a move started with under 5 minutes (or 1
+minute) on the mover's clock; models as in Test 1, also within event (fixed time control).
+
+**Stockfish check (`12_stockfish_check.py`).** 30,000 classical games with Lichess
+evaluations (12,000 mixed, 9,000 per same-sex pairing, same-sex games weighted to the mixed
+games' rating distribution), re-evaluated with Stockfish 19 at 20,000 nodes per position,
+one thread, positions after plies 20 to 100. 20,000 nodes was chosen to finish in about
+three hours on a MacBook M3 Pro; the Data plan's 1 million nodes would take about 150 hours.
+Lichess's evaluations are restricted to the same plies for the comparison. Result
+(2026-12-02, 148 minutes with 10 workers): evaluation correlation 0.974 over 1,842,034
+positions, accuracy correlation 0.905 per player-game, and the Test 3 woman-v-man coefficient
+-0.25 with Lichess's evaluations against -0.23 with ours on the same games
+(`t27_stockfish_agreement`, `t28_stockfish_test3`).
+
+**The same woman against women and against men (`15_within_woman.py`).** For each woman with
+at least 5 games against each sex: her mean residual against men minus her mean residual
+against women, averaged over women (each woman counts once). Raw residuals, then residuals
+net of both players' ages, rating difference, rating level, colour and year, with those
+effects estimated on men-v-men games only, so the women's own games do not shape the
+correction. Checks: at least 10 games against each sex; the same difference within each
+tournament where she met both sexes (weights = the harmonic mean of her two game counts
+there); a split by the share of her games played against women; and the mirror for men
+(against women minus against men).
